@@ -132,7 +132,7 @@
 %% sample for unstructured abstract %%
 %%==================================%%
 
-\abstract{The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. Authors are advised to check the author instructions for the journal they are submitting to for word limits and if structural elements like subheadings, citations, or equations are permitted.}
+\abstract{Local feature matching is the basis of image registration, panorama stitching, visual localization, but it fails in varying lighting and viewpoint conditions and there is no single classical descriptor that performs best in all conditions. SIFT is accurate but time-consuming, ORB is fast but not as robust, and AKAZE falls somewhere in between. The current hybrid and adaptive strategies take either a single, pre-designed set of descriptors for all images pairs or train a network and compute on GPUs. In this paper, the robustness of SIFT, ORB and AKAZE are investigated and a training-free, confidence-based ORB-to-SIFT fallback pipeline is proposed. The ORB matching with RANSAC homography estimation occurs first, and if it is not highly confident (as determined by the RANSAC verification), then SIFT is run. A full set of HPatches image sequences (116 planar scenes: 57 illumination and 59 viewpoint sequences, 580 image pairs) is used, with the sequences split into a validation set for defining the confidence thresholds, and a held-out test set to report. Matching precision, inlier ratio, 3-pixel accuracy of the homography and the cost are compared for illumination sequences and for viewpoint sequences, respectively. The goal of the study is to see if the matching reliability can be enhanced with adaptive selection of fixed classical descriptors, at reduced cost compared to always using SIFT..}
 
 %%================================%%
 %% Sample for structured abstract %%
@@ -146,7 +146,7 @@
 % 
 % \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
 
-\keywords{keyword1, Keyword2, Keyword3, Keyword4}
+\keywords{Feature matching, Adaptive descriptor selection, Illumination and viewpoint changes, Homography estimation}
 
 %%\pacs[JEL Classification]{D8, H51}
 
@@ -161,479 +161,101 @@
 
 \section{Introduction}\label{sec1}
 
-The Introduction section, of referenced text \cite{bib1} expands on the background of the work (some overlap with the Abstract is acceptable). The introduction should not include subheadings.
-
-Springer Nature does not impose a strict layout as standard however authors are advised to check the individual requirements for the journal they are planning to submit to as there may be journal-level preferences. When preparing your text please also be aware that some stylistic choices are not supported in full text XML (publication version), including coloured font. These will not be replicated in the typeset article if it is accepted. 
-
-\section{Results}\label{sec2}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\section{This is an example for first level head---section head}\label{sec3}
-
-\subsection{This is an example for second level head---subsection head}\label{subsec2}
-
-\subsubsection{This is an example for third level head---subsubsection head}\label{subsubsec2}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. 
-
-\section{Equations}\label{sec4}
-
-Equations in \LaTeX\ can either be inline or on-a-line by itself (``display equations''). For
-inline equations use the \verb+$...$+ commands. E.g.: The equation
-$H\psi = E \psi$ is written via the command \verb+$H \psi = E \psi$+.
-
-For display equations (with auto generated equation numbers)
-one can use the equation or align environments:
-\begin{equation}
-\|\tilde{X}(k)\|^2 \leq\frac{\sum\limits_{i=1}^{p}\left\|\tilde{Y}_i(k)\right\|^2+\sum\limits_{j=1}^{q}\left\|\tilde{Z}_j(k)\right\|^2 }{p+q}.\label{eq1}
-\end{equation}
-where,
-\begin{align}
-D_\mu &=  \partial_\mu - ig \frac{\lambda^a}{2} A^a_\mu \nonumber \\
-F^a_{\mu\nu} &= \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g f^{abc} A^b_\mu A^a_\nu \label{eq2}
-\end{align}
-Notice the use of \verb+\nonumber+ in the align environment at the end
-of each line, except the last, so as not to produce equation numbers on
-lines where no equation numbers are required. The \verb+\label{}+ command
-should only be used at the last line of an align environment where
-\verb+\nonumber+ is not used.
-\begin{equation}
-Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
-    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
-    + \frac{\ln(c_2/5)}{15} \right]
-\end{equation}
-The class file also supports the use of \verb+\mathbb{}+, \verb+\mathscr{}+ and
-\verb+\mathcal{}+ commands. As such \verb+\mathbb{R}+, \verb+\mathscr{R}+
-and \verb+\mathcal{R}+ produces $\mathbb{R}$, $\mathscr{R}$ and $\mathcal{R}$
-respectively (refer Subsubsection~\ref{subsubsec2}).
-
-\section{Tables}\label{sec5}
-
-Tables can be inserted via the normal table and tabular environment. To put
-footnotes inside tables you should use \verb+\footnotetext[]{...}+ tag.
-The footnote appears just below the table itself (refer Tables~\ref{tab1} and \ref{tab2}). 
-For the corresponding footnotemark use \verb+\footnotemark[...]+
-
-\begin{table}[h]
-\caption{Caption text}\label{tab1}%
-\begin{tabular}{@{}llll@{}}
-\toprule
-Column 1 & Column 2  & Column 3 & Column 4\\
-\midrule
-row 1    & data 1   & data 2  & data 3  \\
-row 2    & data 4   & data 5\footnotemark[1]  & data 6  \\
-row 3    & data 7   & data 8  & data 9\footnotemark[2]  \\
-\botrule
-\end{tabular}
-\footnotetext{Source: This is an example of table footnote. This is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote. This is an example of table footnote.}
-\footnotetext[2]{Example for a second table footnote. This is an example of table footnote.}
-\end{table}
-
-\noindent
-The input format for the above table is as follows:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{table}[<placement-specifier>]
-\caption{<table-caption>}\label{<table-label>}%
-\begin{tabular}{@{}llll@{}}
-\toprule
-Column 1 & Column 2 & Column 3 & Column 4\\
-\midrule
-row 1 & data 1 & data 2	 & data 3 \\
-row 2 & data 4 & data 5\footnotemark[1] & data 6 \\
-row 3 & data 7 & data 8	 & data 9\footnotemark[2]\\
-\botrule
-\end{tabular}
-\footnotetext{Source: This is an example of table footnote. 
-This is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote.
-This is an example of table footnote.}
-\footnotetext[2]{Example for a second table footnote. 
-This is an example of table footnote.}
-\end{table}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-
-\begin{table}[h]
-\caption{Example of a lengthy table which is set to full textwidth}\label{tab2}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
-\toprule%
-& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]} & \multicolumn{3}{@{}c@{}}{Element 2\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
-Project & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
-\midrule
-Element 3  & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$\\
-Element 4  & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$\\
-\botrule
-\end{tabular*}
-\footnotetext{Note: This is an example of table footnote. This is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote.}
-\footnotetext[2]{Example for a second table footnote.}
-\end{table}
-
-\vfill\eject
-
-In case of double column layout, tables which do not fit in single column width should be set to full text width. For this, you need to use \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ instead of \verb+\begin{table}+ \verb+...+ \verb+\end{table}+ environment. Lengthy tables which do not fit in textwidth should be set as rotated table. For this, you need to use \verb+\begin{sidewaystable}+ \verb+...+ \verb+\end{sidewaystable}+ instead of \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ environment. This environment puts tables rotated to single column width. For tables rotated to double column width, use \verb+\begin{sidewaystable*}+ \verb+...+ \verb+\end{sidewaystable*}+.
-
-\begin{sidewaystable}
-\caption{Tables which are too long to fit, should be written using the ``sidewaystable'' environment as shown here}\label{tab3}
-\begin{tabular*}{\textheight}{@{\extracolsep\fill}lcccccc}
-\toprule%
-& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]}& \multicolumn{3}{@{}c@{}}{Element\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
-Projectile & Energy	& $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
-\midrule
-Element 3 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
-Element 4 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
-Element 5 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
-Element 6 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
-\botrule
-\end{tabular*}
-\footnotetext{Note: This is an example of table footnote this is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
-\footnotetext[1]{This is an example of table footnote.}
-\end{sidewaystable}
-
-\section{Figures}\label{sec6}
-
-As per the \LaTeX\ standards you need to use eps images for \LaTeX\ compilation and \verb+pdf/jpg/png+ images for \verb+PDFLaTeX+ compilation. This is one of the major difference between \LaTeX\ and \verb+PDFLaTeX+. Each image should be from a single input .eps/vector image file. Avoid using subfigures. The command for inserting images for \LaTeX\ and \verb+PDFLaTeX+ can be generalized. The package used to insert images in \verb+LaTeX/PDFLaTeX+ is the graphicx package. Figures can be inserted via the normal figure environment as shown in the below example:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{figure}[<placement-specifier>]
-\centering
-\includegraphics{<eps-file>}
-\caption{<figure-caption>}\label{<figure-label>}
-\end{figure}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-
-\begin{figure}[h]%
-\centering
-\caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
-\end{figure}
-
-In case of double column layout, the above format puts figure captions/images to single column width. To get spanned images, we need to provide \verb+\begin{figure*}+ \verb+...+ \verb+\end{figure*}+.
-
-For sample purpose, we have included the width of images in the optional argument of \verb+\includegraphics+ tag. Please ignore this. 
-
-\section{Algorithms, Program codes and Listings}\label{sec7}
-
-Packages \verb+algorithm+, \verb+algorithmicx+ and \verb+algpseudocode+ are used for setting algorithms in \LaTeX\ using the format:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{algorithm}
-\caption{<alg-caption>}\label{<alg-label>}
-\begin{algorithmic}[1]
-. . .
-\end{algorithmic}
-\end{algorithm}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-
-You may refer above listed package documentations for more details before setting \verb+algorithm+ environment. For program codes, the ``verbatim'' package is required and the command to be used is \verb+\begin{verbatim}+ \verb+...+ \verb+\end{verbatim}+. 
-
-Similarly, for \verb+listings+, use the \verb+listings+ package. \verb+\begin{lstlisting}+ \verb+...+ \verb+\end{lstlisting}+ is used to set environments similar to \verb+verbatim+ environment. Refer to the \verb+lstlisting+ package documentation for more details.
-
-A fast exponentiation procedure:
-
-\lstset{texcl=true,basicstyle=\small\sf,commentstyle=\small\rm,mathescape=true,escapeinside={(*}{*)}}
-\begin{lstlisting}
-begin
-  for $i:=1$ to $10$ step $1$ do
-      expt($2,i$);  
-      newline() od                (*\textrm{Comments will be set flush to the right margin}*)
-where
-proc expt($x,n$) $\equiv$
-  $z:=1$;
-  do if $n=0$ then exit fi;
-     do if odd($n$) then exit fi;                 
-        comment: (*\textrm{This is a comment statement;}*)
-        $n:=n/2$; $x:=x*x$ od;
-     { $n>0$ };
-     $n:=n-1$; $z:=z*x$ od;
-  print($z$). 
-end
-\end{lstlisting}
-
-\begin{algorithm}
-\caption{Calculate $y = x^n$}\label{algo1}
-\begin{algorithmic}[1]
-\Require $n \geq 0 \vee x \neq 0$
-\Ensure $y = x^n$ 
-\State $y \Leftarrow 1$
-\If{$n < 0$}\label{algln2}
-        \State $X \Leftarrow 1 / x$
-        \State $N \Leftarrow -n$
-\Else
-        \State $X \Leftarrow x$
-        \State $N \Leftarrow n$
-\EndIf
-\While{$N \neq 0$}
-        \If{$N$ is even}
-            \State $X \Leftarrow X \times X$
-            \State $N \Leftarrow N / 2$
-        \Else[$N$ is odd]
-            \State $y \Leftarrow y \times X$
-            \State $N \Leftarrow N - 1$
-        \EndIf
-\EndWhile
-\end{algorithmic}
-\end{algorithm}
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{minipage}{\hsize}%
-\lstset{frame=single,framexleftmargin=-1pt,framexrightmargin=-17pt,framesep=12pt,linewidth=0.98\textwidth,language=pascal}% Set your language (you can change the language for each code-block optionally)
-%%% Start your code-block
-\begin{lstlisting}
-for i:=maxint to 0 do
-begin
-{ do nothing }
-end;
-Write('Case insensitive ');
-Write('Pascal keywords.');
-\end{lstlisting}
-\end{minipage}
-
-\section{Cross referencing}\label{sec8}
-
-Environments such as figure, table, equation and align can have a label
-declared via the \verb+\label{#label}+ command. For figures and table
-environments use the \verb+\label{}+ command inside or just
-below the \verb+\caption{}+ command. You can then use the
-\verb+\ref{#label}+ command to cross-reference them. As an example, consider
-the label declared for Figure~\ref{fig1} which is
-\verb+\label{fig1}+. To cross-reference it, use the command 
-\verb+Figure \ref{fig1}+, for which it comes up as
-``Figure~\ref{fig1}''. 
-
-To reference line numbers in an algorithm, consider the label declared for the line number 2 of Algorithm~\ref{algo1} is \verb+\label{algln2}+. To cross-reference it, use the command \verb+\ref{algln2}+ for which it comes up as line~\ref{algln2} of Algorithm~\ref{algo1}.
-
-\subsection{Details on reference citations}\label{subsec7}
-
-Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
-
-Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
-
-All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
-
-\section{Examples for theorem like environments}\label{sec10}
-
-For theorem like environments, we require \verb+amsthm+ package. There are three types of predefined theorem styles exists---\verb+thmstyleone+, \verb+thmstyletwo+ and \verb+thmstylethree+ 
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{tabular}{|l|p{19pc}|}
-\hline
-\verb+thmstyleone+ & Numbered, theorem head in bold font and theorem text in italic style \\\hline
-\verb+thmstyletwo+ & Numbered, theorem head in roman font and theorem text in italic style \\\hline
-\verb+thmstylethree+ & Numbered, theorem head in bold font and theorem text in roman style \\\hline
-\end{tabular}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. please ignore this.       %%
-%%=============================================%%
-
-For mathematics journals, theorem styles can be included as shown in the following examples:
-
-\begin{theorem}[Theorem subhead]\label{thm1}
-Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
-Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
-Example theorem text. 
-\end{theorem}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{proposition}
-Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
-Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
-\end{proposition}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{example}
-Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
-\end{example}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{remark}
-Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
-\end{remark}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{definition}[Definition sub head]
-Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. 
-\end{definition}
-
-Additionally a predefined ``proof'' environment is available: \verb+\begin{proof}+ \verb+...+ \verb+\end{proof}+. This prints a ``Proof'' head in italic font style and the ``body text'' in roman font style with an open square at the end of each proof environment. 
-
-\begin{proof}
-Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
-\end{proof}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
-
-\begin{proof}[Proof of Theorem~{\upshape\ref{thm1}}]
-Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
-\end{proof}
-
-\noindent
-For a quote environment, use \verb+\begin{quote}...\end{quote}+
-\begin{quote}
-Quoted text example. Aliquam porttitor quam a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
-convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
-\end{quote}
-
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text (refer Figure~\ref{fig1}). Sample body text. Sample body text. Sample body text (refer Table~\ref{tab3}). 
-
-\section{Methods}\label{sec11}
-
-Topical subheadings are allowed. Authors must ensure that their Methods section includes adequate experimental and characterization data necessary for others in the field to reproduce their work. Authors are encouraged to include RIIDs where appropriate. 
-
-\textbf{Ethical approval declarations} (only required where applicable) Any article reporting experiment/s carried out on (i)~live vertebrate (or higher invertebrates), (ii)~humans or (iii)~human samples must include an unambiguous statement within the methods section that meets the following requirements: 
-
-\begin{enumerate}[1.]
-\item Approval: a statement which confirms that all experimental protocols were approved by a named institutional and/or licensing committee. Please identify the approving body in the methods section
-
-\item Accordance: a statement explicitly saying that the methods were carried out in accordance with the relevant guidelines and regulations
-
-\item Informed consent (for experiments involving humans or human tissue samples): include a statement confirming that informed consent was obtained from all participants and/or their legal guardian/s
-\end{enumerate}
-
-If your manuscript includes potentially identifying patient/participant information, or if it describes human transplantation research, or if it reports results of a clinical trial then  additional information will be required. Please visit (\url{https://www.nature.com/nature-research/editorial-policies}) for Nature Portfolio journals, (\url{https://www.springer.com/gp/authors-editors/journal-author/journal-author-helpdesk/publishing-ethics/14214}) for Springer Nature journals, or (\url{https://www.biomedcentral.com/getpublished/editorial-policies\#ethics+and+consent}) for BMC.
-
-\section{Discussion}\label{sec12}
-
-Discussions should be brief and focused. In some disciplines use of Discussion or `Conclusion' is interchangeable. It is not mandatory to use both. Some journals prefer a section `Results and Discussion' followed by a section `Conclusion'. Please refer to Journal-level guidance for any specific requirements. 
-
-\section{Conclusion}\label{sec13}
-
-Conclusions may be used to restate your hypothesis or research question, restate your major findings, explain the relevance and the added value of your work, highlight any limitations of your study, describe future directions for research and recommendations. 
-
-In some disciplines use of Discussion or 'Conclusion' is interchangeable. It is not mandatory to use both. Please refer to Journal-level guidance for any specific requirements. 
-
-\backmatter
-
-\bmhead{Supplementary information}
-
-If your article has accompanying supplementary file/s please state so here. 
-
-Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
-
-Please refer to Journal-level guidance for any specific requirements.
-
-\bmhead{Acknowledgments}
-
-Acknowledgments are not compulsory. Where included they should be brief. Grant or contribution numbers may be acknowledged.
-
-Please refer to Journal-level guidance for any specific requirements.
-
-\section*{Declarations}
-
-Some journals require declarations to be submitted in a standardised format. Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section. If yes, your manuscript must contain the following sections under the heading `Declarations':
-
-\begin{itemize}
-\item Funding
-\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
-\item Ethics approval 
-\item Consent to participate
-\item Consent for publication
-\item Availability of data and materials
-\item Code availability 
-\item Authors' contributions
-\end{itemize}
-
-\noindent
-If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
-
-%%===================================================%%
-%% For presentation purpose, we have included        %%
-%% \bigskip command. please ignore this.             %%
-%%===================================================%%
-\bigskip
-\begin{flushleft}%
-Editorial Policies for:
-
-\bigskip\noindent
-Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
-
-\bigskip\noindent
-Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
-
-\bigskip\noindent
-\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
-
-\bigskip\noindent
-BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
-\end{flushleft}
-
-\begin{appendices}
-
-\section{Section title of first appendix}\label{secA1}
-
-An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
-
-%%=============================================%%
-%% For submissions to Nature Portfolio Journals %%
-%% please use the heading ``Extended Data''.   %%
-%%=============================================%%
-
-%%=============================================================%%
-%% Sample for another appendix section			       %%
-%%=============================================================%%
-
-%% \section{Example of another appendix section}\label{secA2}%
-%% Appendices may be used for helpful, supporting or essential material that would otherwise 
-%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
-%% tables and equations etc.
-
-\end{appendices}
-
-%%===========================================================================================%%
-%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
-%% system, please include the references within the manuscript file itself. You may do this  %%
-%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
-%% file, and delete the associated \verb+\bibliography+ commands.                            %%
-%%===========================================================================================%%
+\subsection{Problem Defintion}\label{subsec1}
+
+The task of establishing correspondences between images of the same scene is a fundamental problem in computer vision for a number of applications such as object recognition, structure from motion and image stitching \cite{bib1} \cite{bib2}. Local feature matching is the standard approach which is split into three steps. Repeatable keypoints are identified by a detector, the image region around each of the keypoints is described using a descriptor, and the descriptors are matched across images. The reference method is SIFT, which finds extrema in a difference-of-Gaussian scale space, assigns an orientation, and constructs a 128-dimensional gradient-histogram descriptor, which is invariant to scale and rotation \cite{bib1}. There are two later approaches that sacrifice accuracy for computation. The algorithm ORB is a hybrid between SIFT and BRIEF, it is faster than SIFT by approximately 2 orders of magnitude, in the authors' benchmark 15.3ms for ORB, compared with 5228.7ms for SIFT per frame. A-KAZE constructs a non-linear scale space by applying Fast Explicit Diffusion and combines it with a binary M-LDB descriptor. It is faster than SIFT, SURF but slower as compared to ORB \cite{bib3}. These three Methods are SIFT, ORB and AKAZE which is studied in this project.
+
+There are always false matches in the putative descriptor matches. The nearest-neighbour distance-ratio test, used by Lowe's, discards approximately $90\%$ of the false matches and fewer than $5\%$ of the correct matches (threshold of 0.8), but it does not remove all the correct ones \cite{bib1}Hence, a geometric verification step comes next. Fischler and Bolles proposed Random Sample Consensus (RANSAC) for robust model fitting with the presence of gross errors in the data. The least squares method does not provide any way to exclude this kind of error and is affected by just one gross error \cite{bib4}. But RANSAC selects a minimal random sample, and then fits the model to it, counts the data that fits the model (consensus set), and then re-estimates the model from the consensus set \cite{bib4}. The authors claim this is appropriate for image analysis because local feature detectors make gross classification mistakes, which will not average out \cite{bib4}. If the scene is planar or if the camera motion is a pure rotation then the geometric model is a homography. The remaining inliers (i.e., those that are accepted by RANSAC or similar algorithm, such as PROSAC) are then used to define the final correct matches \cite{bib2}. A ground truth homography map between image pair determines if a match is correct in benchmark evaluations \cite{bib2} \cite{bib3}. The confidence of the verification stage directly depends on the initial descriptor's quality since the performance of the RANSAC is bad when the inlier fraction is much lower than $50\%$ \cite{bib1}.
+
+The main issue is the reliability of the descriptors is related to the type of image change. The illumination change is performed at the descriptor level. SIFT normalizes vectors to length 1, and sets large gradients to 0.2. This is affine transformation of illumination independent and decreases the effect of non-linear change, albeit illumination change is more disruptive for 3D objects as reported by Lowe \cite{bib1}. It isn't so easy to digest viewpoint change. SIFT matching is not accurate with more than about a 50° viewpoint change \cite{bib1}. While competitive on real-world sets with scale, viewpoint and lighting changes, ORB works about as well as SIFT and SURF on the indoor set and works better on the outdoor set \cite{bib2}. Alcantarilla et al. believe that the reason for the success of ORB and BRISK is because they only rely on small image transformations, and that FAST-based detection was found to be unreliable with large transformations \cite{bib3}. Their results show that the repeatability of each detector as the viewpoint change increases in the Wall sequence drops sharply; even though SIFT gives the best recall on the Boat sequence \cite{bib3}. None of the methods is best and worst for all situations. It is not clear how successful this will be by itself, but a combination of several types of features is likely to be best, says Lowe \cite{bib1}.
+
+The problem is to identify and describe local features, match them and recover the homography using RANSAC for an image pair related by a homography and that suffers from illumination changes and viewpoint changes. The aim is to discover the difference between the reliability of the SIFT, ORB, and AKAZE in matching as these changes increase. Another objective is to find out if they are more reliable to select among their descriptors.
+
+\subsection{Motivation}\label{subsec2}
+
+The selection of a local feature descriptor is not a final decision, but a compromise. Tareen and Saleem \cite{bib5} have compared SIFT, SURF, KAZE, AKAZE, ORB and BRISK on various scale, rotation and viewpoint changes. Overall, they determined that SIFT was the most accurate but also one of the most costly of the options. ORB and BRISK were the most efficient, requiring about 4 µs per feature point for detection and description, compared to about 90 µs per feature point for SIFT. Descriptors are not robust when they are cheap. ORB is the least scale-invariant of the group, where the repeatability is stable only between $60\%$ and $150\%$ of the reference scale. The fastest results were achieved using the bounded variants ORB(1000) and BRISK(1000), which were less accurate than their unbounded counterparts \cite{bib5}. This study does not include illumination changes. The illumination split of HPatches, ORB achieves an accuracy of $84.6\%$ for the threshold of 5 pixels, while the result of XFeat is $98.1\%$. The authors of XFeat report that ORB fails on a few illumination sequences \cite{bib6}. Therefore, none of these classical features is best for both light and geometric changes, and ORB is not robust to real illumination changes when light changes, nor is it robust to scale changes when geometric changes occur \cite{bib5} \cite{bib6}.
+
+This is true of learned descriptors as well. Pautrat et al. \cite{bib7} claim that the more invariant a descriptor is, the less discriminative it is, thus the right amount of invariance depends on the situation. For instance, Upright SIFT works better than SIFT when the only rotations are small. They determined that none of their four descriptors – each varying in rotation and illumination invariance – performed best on each HPatches subset. Thus, their method, called LISRD, determines at the time of matching which invariances should receive greater emphasis by considering the similarity of the regional meta descriptors and weighting the distances between local descriptors. This soft weighting (0.784) was better than picking the best single descriptor (0.778), greedy selection (0.774) and hard assignment (0.762) when it came to HPatches homography estimation. It was more effective than SIFT and Upright SIFT on the viewpoint sequences \cite{bib7} when applied to both. This makes the choice of descriptors of which one to use in which order justifiable in contrast to picking one descriptor to stick to. LISRD learns its descriptors and meta descriptors, while we consider: can part of this benefit be obtained by selecting among fixed classical descriptors?
+
+Yu et al. \cite{bib8} introduce a second argument complementarity. They mention that sparse matchers predict only one descriptor per keypoint, and that changes in descriptors when using a fixed SuperPoint detector are only minor. Their model rather trains two descriptors in a single network, using different losses, and mixes their similarity matrices at the matching time, adding an orthogonal loss. The two loss combination achieves a score of 39.57 AUC at 5° on MegaDepth, compared to 37.3 and 36.91 for single descriptors. Also, by merging the descriptors of different models, they do not consistently improve the results on ScanNet \cite{bib8}. Descriptors can work together, but only if they are purposefully combined following a Rule, which involves an explicit selection criterion.
+
+Lightweight learned methods do not negate the case for a training-free pipeline. XFeat is capable of 27.1 FPS at VGA resolution on a laptop CPU, much faster than SuperPoint (3.0 FPS), ALIKE (5.3 FPS) and DISK (1.2 FPS), while ORB is at 44.3 FPS and the authors treat it as the maximum speed. XFeat also requires training; it took approximately 36 hours on an RTX 4090 GPU. Removing synthetic training data lowers the semi-dense variant's AUC at 5° from 50.2 to 33.9. According to the authors, DISK and ALIKE are biased towards landmark datasets \cite{bib6}. Yu et al. \cite{bib8} also point out that their detector has the potential biases of the XFeat model it was distilled from. Classical descriptors require no training data, no GPU and no learned weights; Tareen and Saleem \cite{bib5} used them with OpenCV default parameters on a desktop CPU. Nonetheless, the CPU pipeline continues to be a relevant reference point and viable solution alongside learned approaches.
+
+Such failures have real-world consequences. Low textures, low-illuminations (e.g. an underground garage) are difficult regions for handcrafted keypoint methods like SIFT, SURF, ORB and BRISK, resulting in poor visual map quality \cite{bib9}. As a result, we examine if the use of classical descriptors in an adaptive way enhances the reliability of matching in the case of illumination and viewpoint variation with no training.
+
+\section{Related Work}\label{sec3}
+
+\subsection{Classical Methods \& Geometric Verification}\label{subsec1}
+
+Classical feature pipelines focus on extracting key points, describing them, matching descriptors, and then geometrically verifying matches. Each method below changes one or more of these stages.
+
+\textbf{SIFT.} Lowe finds extrema of the difference-of-Gaussian function on scale space, assigns a dominant orientation to each extremum, and represents it with a real valued 128 dimensional histogram of gradients \cite{bib1}. The nearest to nearest 2nd nearest distance ratio test \cite{bib1} is used to accept matches. SIFT is scale and rotation-invariant, and rather illumination-tolerant. The biggest drawback is its space requirement: Rublee et al. report 5229 ms per 640×480 frame at about 1000 features, while ORB is around 15 ms \cite{bib2}.
+
+\textbf{ORB.} Rublee et al. fuse the FAST corner detector and an oriented binary BRIEF. The binary tests are chosen to minimize the correlation and the orientation is from the intensity centroid \cite{bib2}. ORB is about 20 times faster than SIFT \cite{bib2} due to the comparison of descriptors with the Hamming distance. Robustness is a price. Only an image pyramid \cite{bib2} can be used to scale the image, and Alcantarilla et al. makes note of the fact that the FAST-based detectors are not reliable when large transformations are applied to the image \cite{bib3}.
+
+\textbf{AKAZE.} Alcantarilla et al. use nonlinear diffusion instead of Gaussian blurring, smoothing out noise, but not object boundaries. Building this scale space is made feasible by Fast Explicit Diffusion \cite{bib3}. The Modified-Local Difference Binary (M-LDB) descriptor is a binary descriptor constructed from the intensity and gradient comparisons \cite{bib3} while keypoints are the maxima of the Hessian determinant. AKAZE is more robust than ORB and BRISK, and is faster than SIFT, SURF and KAZE, but slower than ORB \cite{bib3}. It is evaluated for blur, zoom, rotation, viewpoint, JPEG compression and noise, but not illumination change is a separate test axis \cite{bib3}.
+
+\textbf{RANSAC verification.} There are always some mismatches in descriptor matching. RANSAC computes a model from a small random subset of the correspondences to retain the model that is represented by the largest number of consistent matches \cite{bib4}. This is why the matches are usable for the estimation of a geometric transformation. The primary downside of RANSAC is the number of trials it requires increases rapidly as the inlier ratio decreases \cite{bib4} and the other drawback is the loss of performance if there are many inliers that are significantly less than $50\%$ \cite{bib1}.
+
+\textbf{Limitations.} The studies demonstrate that there is a trade-off between robustness and speed. SIFT and AKAZE are more powerful but slower, ORB is the fastest but not as powerful \cite{bib1} \cite{bib3}. Not one of the four papers attempts to test one descriptor under illumination and viewpoint change, or makes adaptive selection between descriptors. In this project, we investigate if it is possible to improve matching without training by using one of the SIFT, ORB and AKAZE descriptors and RANSAC as a verification criterion.
+
+
+\subsection{Empirical Comparisons \& Illumination Handling}\label{subsubsec2}
+
+Previous studies make a classical comparison on some geometric and photometric benchmarks on an empirical basis. A separate line of work enhances matching in cases of uneven lighting.
+
+\textbf{Geometric comparisons.} The scale, rotation and viewpoint change results of Tareen and Saleem are compared between SIFT, ORB, AKAZE and others. SIFT is the most accurate overall and ORB is the cheapest per keypoint. ORB returns, however, a lot of keypoints and requires 1.14 s to match all of them, which is the same time as SIFT (1.12 s), but AKAZE requires 0.25 s \cite{bib5}. The same detectors are tested by both Fesiuk and Furgala on HPatches viewpoint sequences. SIFT and AKAZE attain 0.75 and 0.76 mean matching accuracy, respectively, ORB gets 0.71 and ORB has the lowest verification ratio \cite{bib10}.
+
+\textbf{Illumination and comparisons.} Lenc and Vedaldi investigate detectors for the viewpoint and illumination sequences of HPatches. The detector behind SIFT is more robust to viewpoint change, while the FAST corner detector is more robust to illumination change \cite{bib11}. They assess 1106 real world image pairs, including night and dark scenes, in Yuan et al. The median SSIM for SIFT is 0.74, 0.72 for AKAZE and 0.63 for ORB, with no single configuration being best for all pairs \cite{bib12}. At most, images converted to other color spaces don't gain very much over grayscale \cite{bib12}.
+
+\textbf{Illumination preprocessing.} To enhance the input image, Yang and Gong apply a single-parameter homomorphic filter after fixing AKAZE. This enhances the number of keypoints detected and boosts the matching accuracy to $94.18\%$–$95.74\%$, which is much higher than the result of plain AKAZE ($72.73\%$–$87.27\%$) \cite{bib13}.
+
+\textbf{Limitations.} Tareen and Saleem do not test the change in illumination \cite{bib5} and Fesiuk and Furgala do not state if they would test it or not – they state it as future work \cite{bib10}. Lenc and Vedaldi only consider detectors, without ORB or AKAZE \cite{bib11}. Yuan et al. do not measure speed \cite{bib11}. Yang and Gong only have four image pairs and one fixed descriptor \cite{bib13}. For none of these studies does the choice of descriptors for each pair of images take priority. The project therefore aims to examine if the adaptive selection of SIFT, ORB and AKAZE leads to better matching performance with respect to illumination changes and viewpoint changes on HPatches.
+
+\subsection{Hybrid, Complementary \& Adaptive Approaches}\label{subsubsec3}
+
+Some of these works fuse elements of features or fusions of multiple descriptors to extract more value from a single matching pipeline. They can be divided into two classes: classical hybrids combine a detector and a descriptor in the feature level and learned methods modify or weight descriptors through network training.
+
+\textbf{Feature-level classical hybrids.} Liu et al. suggest S-AKAZE, a variant that uses the AKAZE detector, but uses a 128-dimensional SIFT-style descriptor. A step rest, similar to SURF, but with a dominant orientation, restores rotation invariance \cite{bib14}. However, they also have an upright variant, U-S-AKAZE, for pairs with small rotation. It works up to about 10-15° of rotation after which it fails, and the user has to select one variant or the other manually \cite{bib14}. S-AKAZE gives higher inlier ratios than AKAZE, SIFT and SURF on the Mikolajczyk and Schmid sequences. It is also slower than AKAZE: On the UAV pair it requires 7053 ms compared with 4669 ms for AKAZE and 3045 ms for SIFT \cite{bib14}. Li et al. further extend this idea with SRP-AKAZE. It maintains the AKAZE detector and implements a SIFT-like descriptor, and compresses the described to 190 dimensions from 3042 dimensions using sparse random projection \cite{bib15}. SRP-AKAZE shows the best precision, recall and F1-score (0.75, 0.23 and 0.35) at matching time 0.11 s with image pair of complex structure, while AKAZE-SIFT needs 0.33 s to match the image pair with fair precision (0.11). On patch matching, the mean average precision of HPatches is higher than SIFT and BRIEF, and lower than the learned HardNet descriptor \cite{bib15}. For both works the descriptor is predetermined for each image pair, thus each image pair needs to pay the full price of the SIFT-like descriptor.
+
+\textbf{Learned adaptive and lightweight methods.} Pautrat et al. suggest LISRD that learns four local descriptors, one for each combination of rotation and illumination variance. The four descriptor distances are then weighted by a softmax using the computed meta descriptors, which are computed on a 3 × 3 tile grid \cite{bib7}. This allows the Invariance Level to vary over different areas of an image. It also contributes to the handcrafted features: same conclusion as SIFT and Upright SIFT (best of both) \cite{bib7}. The authors mention that correct matches are concentrated in one region of the image, with the coarse tiling, thus affecting the estimation of the homography, and that the number of descriptors increases with each added factor of variation \cite{bib7}. Yu et al. train two descriptor maps in one CNN using two different losses (NLL and hardest-negative triplet) and make them orthogonally coupled. They are then each given a fixed weight of 0.75 and 0.25, respectively, and their similarity matrices are combined \cite{bib8}. They also demonstrate that no consistent improvement is obtained by simply taking the product of descriptors from different off-the-shelf models for the task of pose estimation on ScanNet data, meaning that combining these descriptors needs to be learned \cite{bib8}. In contrast to XFeat, a single-descriptor CNN optimized for speed, introduced by Potje et al. It achieves 27.1 FPS on laptop CPU, which is lower than the performance of ORB (44.3 FPS) but higher than that of MegaDepth-1500 (42.6 AUC at 5°) \cite{bib6}. In the same work, ORB achieves 74.6 mean homography accuracy for the illumination sequences of the HPatches while XFeat obtains 95.0 \cite{bib6}. This is an illustration of why ORB is desirable for fast games and why it shouldn't be relied on blindly on all pairs.
+
+\textbf{Limitations.} S-AKAZE and SRP-AKAZE are based on a single descriptor for all pairs, and the selection between upright and rotation-invariant versions of the descriptor is up to the user \cite{bib14} \cite{bib15}. LISRD and the descriptor of Yu et al. adapt or combine descriptors, but they need to be trained, calculate all the descriptors for all keypoints, and are evaluated on GPUs \cite{bib7} \cite{bib8}. While XFeat helps to lower cost, there is no means to determine whether the cost reduction is worth the sacrifice of a less desirable or less powerful descriptor \cite{bib6}. None of these works solves the question of which of the image pairs is a good match for the cheap descriptor. This project addresses this need by providing a confidence-based ORB-to-SIFT fallback pipeline. ORB matching is performed first and if the confidence of the ORB matching is low, SIFT is performed again. The method has no training requirements, only handcrafted descriptors and requires only a cost when ORB is not reliable.
+
+\section{Methodology}\label{sec3}
+
+\subsection{Dataset}\label{subsec1}
+
+\subsubsection{Primary Benchmark}\label{subsubsec1}
+
+HPatches is the key benchmark, developed by Balntas et al. \cite{bib16}, that is used to evaluate local features for viewpoint and illumination varying in a controlled manner. It was constructed to counter the drawback of the previous benchmarks - the fact that they were small, diverse, and did not specify the detector settings, leading to different rankings of the same descriptors \cite{bib16}. HPatches contains 116 scenes. All are planar sequences, consisting of one reference image and five target images, and the transformations from reference to each target are approximately represented by a homography \cite{bib16}. There are thus 5 reference-to-target pairs per sequence resulting in a total of 580 image pairs out of 696 images for the full benchmark \cite{bib11}. The benchmark was published using a ‘patch-based’ protocol, where approximately 1,300 regions are extracted from each reference image, as 65 × 65 pixel patches \cite{bib16}.
+
+\subsubsection{Class Labels}\label{subsubsec2}
+
+Each sequence has one of two labels (folder prefixes). There are 57 sequences i\_* that are illumination sequences with change of photometric parameters under a fixed viewpoint. The 59 v\_* sequences are viewpoint sequences with geometric change such as scale, rotation and perspective tilt \cite{bib16}. The split is important because Balntas et al. have found that the matching results are always lower on illumination sequences than on viewpoint sequences \cite{bib16}. Lenc and Vedaldi also present HPatches results separately for the viewpoint (HP-V) and illumination (HP--I) subsets \cite{bib11}. This is the same for this project: all results are reported for i\_* and v\_*, and the prefix is only used for splitting the dataset and for reporting, not as an input when making a prediction at test time.
+
+\subsubsection{Version Employed}\label{subsubsec3}
+
+The entire image sequences are used. This project is not based on the pre-cropped patch release, but rather the full-image sequence release (hpatches-sequences-release). The patch release resolves the problems with detected regions ahead of time, thus it will only evaluate descriptors but will not evaluate a pipeline to detect its own keypoints \cite{bib16}. Lenc and Vedaldi chose the same way to evaluate detectors. They replaced the patches with the full images and wanted to use those as HPSequences \cite{bib11}. Each sequence folder contains an image with reference 1.ppm, five images with the target images for comparison 2.ppm -- 6.ppm, five plain-text ground-truth homographies, H\_1\_2 -- H\_1\_6, and an attribs file. This include keypoint detection, description, matching and homography estimation for end-to-end SIFT, ORB and AKAZE \cite{bib11}.
+
+\subsubsection{Split}\label{subsubsec4}
+
+The 116 sequences are split at the sequence level in a validation set (about $30\%$) and a held-out test set (about $70\%$). This split is stratified by i\_* and v\_* meaning that both classes are in both splits. The validation set is used for the only purpose of setting the thresholds of the adaptive method, and all the results are reported on the test set. Splitting by sequence maintains a group of 5 pairs of a scene that means that no scene is found in both sets.
+
+\subsection{Preprocessing \& Evaluations}\label{subsec2}
+
+\subsubsection{Homography Estimation}\label{subsubsec1}
+
+The ground-truth homographies are the "ground truth" and are used to evaluate the geometric results. Lenc and Vedaldi have developed detector evaluation based on pairs of images related by homography, scoring them according to how well they agree under the known homography \cite{bib11}. They also emphasize the importance of the number of features detected, since they can be easily matched by chance when there are more. To keep only the n top detections per image, they store only the results of the top n images, where n is up to 1000 \cite{bib11}. The project then truncates each method to 1,000 keypoints per image and provides the numbers of keypoints detected. Since HPatches images are not ordered by nuisance size, Lenc and Vedaldi compute scores for many pairs \cite{bib11}. The same applies to this project. We evaluate the SIFT, ORB, AKAZE and other detectors with the HPatches ground-truth homographies provided by Fesiuk and Furgala. They adopt the 3-pixel threshold for repeatability and the 3-pixel threshold for mean matching accuracy, and check the correspondence by a homography model and a 3-pixel threshold \cite{bib10}. The reprojection error threshold used to be the main point for this project, which is set at 3 pixels, and reported at 1 pixel and 5 pixels. Fesiuk and Furgala only consider 12 viewpoint sequences and they state that illumination change is future work \cite{bib10}. All 116 sequences are considered in this project, thus, both viewpoint and illumination change are assessed.
+
+\subsubsection{Preprocessing}\label{subsubsec2}
+
+The images are converted to grayscale prior to detection. Yuan et al. \cite{bib12} made a comparison among 21 color spaces and channels (RGB, XYZ, $Y'CrCb$, HLS, L$^*$a$^*$b$^*$, and its channels, as well as grayscale) for 1,106 real image pairs. They discovered that having the color information does not provide any meaningful improvement, as the accuracy of the registered colors in the best color spaces is only about $0.05\%$--$0.1\%$ better than what one obtains from the grayscale images \cite{bib12}. The best performing channel was the grayscale channel, while the other channels (chrominance and hue) were poor in terms of their reliability due to low contrast \cite{bib12}. With the use of three channels, three times the detection, description and matching occur for each channel for no significant benefit \cite{bib12}. Grayscale is thus the easiest accurate input without any loss.
+
+\subsection{Experimental Setup}\label{subsection3}
+
+ As in Yuan et al. \cite{bib12} which used OpenCV's open source detectors and descriptors, with default parameters, in a single software environment, all processing is done in Python using OpenCV. All of these features are available in OpenCV by standard creation functions without any external feature code is required \cite{bib12} \cite{bib17}. The exact version of OpenCV and Python is fixed and reported. The sequence archive is unpacked to a local folder prior to use, images are loaded using cv2.imread and homographies are loaded with NumPy. The time of each stage is stored in the time.perf\_counter() object. The data and evaluation code for HPatches are publicly available\cite{bib16} and Lenc and Vedaldi publish their benchmark code \cite{bib11}. In conjunction with the fixed sequence-level split, this enables the experiments to be repeated.
+
 
 \bibliography{sn-bibliography}% common bib file
 %% if required, the content of .bbl file can be included here once bbl is generated
