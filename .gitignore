@@ -10,3 +10,6 @@
 *.bbl
 *.blg
 *.pdf
+
+data/
+__pycache__/
