@@ -1,0 +1,265 @@
+%Version 2.1 April 2023
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%======================================================%%
+%% to compile with pdflatex/xelatex use pdflatex option %%
+%%======================================================%%
+
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-vancouver.bst, sn-chicago.bst, sn-mathphys.bst. %  
+ 
+%%\documentclass[sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[sn-mathphys,Numbered]{sn-jnl}% Math and Physical Sciences Reference Style
+%%\documentclass[sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[sn-vancouver,Numbered]{sn-jnl}% Vancouver Reference Style
+%%\documentclass[sn-apa]{sn-jnl}% APA Reference Style 
+%%\documentclass[sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+%%\documentclass[default]{sn-jnl}% Default
+%%\documentclass[default,iicol]{sn-jnl}% Default with double column layout
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+
+\usepackage{tocloft}
+
+% Make sure we actually use dotted leaders at each level:
+\renewcommand{\cftdot}{.} % Defines the symbol for dotted leaders
+\renewcommand{\cftdotsep}{2} % Spacing between dots
+% For each level, define the dot separation:
+\renewcommand{\cftsecdotsep}{\cftdotsep}        % Sections
+\renewcommand{\cftsubsecdotsep}{\cftdotsep}     % Subsections
+\renewcommand{\cftsubsubsecdotsep}{\cftdotsep} 
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%\jyear{2021}%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Article Title]{Robust Feature Description and Matching Under Illumination and Viewpoint Changes}
+
+%%=============================================================%%
+%% Prefix	-> \pfx{Dr}
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% NatureName	-> \tanm{Poet Laureate} -> Title after name
+%% Degrees	-> \dgr{MSc, PhD}
+%% \author*[1,2]{\pfx{Dr} \fnm{Joergen W.} \spfx{van der} \sur{Ploeg} \sfx{IV} \tanm{Poet Laureate} 
+%%                 \dgr{MSc, PhD}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1]{\fnm{Oresti} \sur{Koni}}\email{okoni23@epoka.edu.al}
+
+\author[1]{\fnm{Kristina} \sur{Karaj}}\email{kkaraj23@epoka.edu.al}
+
+\author[1]{\fnm{Xhenifer} \sur{Frroku}}\email{xfrroku23@epoka.edu.al}
+
+\author[1]{\fnm{Aldorisa} \sur{Ruda}}\email{aruda23@epoka.edu.al}
+
+\affil*[1]{\orgdiv{Department of Computer Engineering}, \orgname{EPOKA University},\postcode{1000}, \country{Albania}}
+
+
+%%==================================%%
+%% sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{Local feature matching is the basis of image registration, panorama stitching, visual localization, but it fails in varying lighting and viewpoint conditions and there is no single classical descriptor that performs best in all conditions. SIFT is accurate but time-consuming, ORB is fast but not as robust, and AKAZE falls somewhere in between. The current hybrid and adaptive strategies take either a single, pre-designed set of descriptors for all images pairs or train a network and compute on GPUs. In this paper, the robustness of SIFT, ORB and AKAZE are investigated and a training-free, confidence-based ORB-to-SIFT fallback pipeline is proposed. The ORB matching with RANSAC homography estimation occurs first, and if it is not highly confident (as determined by the RANSAC verification), then SIFT is run. A full set of HPatches image sequences (116 planar scenes: 57 illumination and 59 viewpoint sequences, 580 image pairs) is used, with the sequences split into a validation set for defining the confidence thresholds, and a held-out test set to report. Matching precision, inlier ratio, 3-pixel accuracy of the homography and the cost are compared for illumination sequences and for viewpoint sequences, respectively. The goal of the study is to see if the matching reliability can be enhanced with adaptive selection of fixed classical descriptors, at reduced cost compared to always using SIFT..}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{Feature matching, Adaptive descriptor selection, Illumination and viewpoint changes, Homography estimation}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\clearpage 
+\tableofcontents
+\clearpage
+
+
+\section{Introduction}\label{sec1}
+
+\subsection{Problem Defintion}\label{subsec1}
+
+The task of establishing correspondences between images of the same scene is a fundamental problem in computer vision for a number of applications such as object recognition, structure from motion and image stitching \cite{bib1} \cite{bib2}. Local feature matching is the standard approach which is split into three steps. Repeatable keypoints are identified by a detector, the image region around each of the keypoints is described using a descriptor, and the descriptors are matched across images. The reference method is SIFT, which finds extrema in a difference-of-Gaussian scale space, assigns an orientation, and constructs a 128-dimensional gradient-histogram descriptor, which is invariant to scale and rotation \cite{bib1}. There are two later approaches that sacrifice accuracy for computation. The algorithm ORB is a hybrid between SIFT and BRIEF, it is faster than SIFT by approximately 2 orders of magnitude, in the authors' benchmark 15.3ms for ORB, compared with 5228.7ms for SIFT per frame. A-KAZE constructs a non-linear scale space by applying Fast Explicit Diffusion and combines it with a binary M-LDB descriptor. It is faster than SIFT, SURF but slower as compared to ORB \cite{bib3}. These three Methods are SIFT, ORB and AKAZE which is studied in this project.
+
+There are always false matches in the putative descriptor matches. The nearest-neighbour distance-ratio test, used by Lowe's, discards approximately $90\%$ of the false matches and fewer than $5\%$ of the correct matches (threshold of 0.8), but it does not remove all the correct ones \cite{bib1}Hence, a geometric verification step comes next. Fischler and Bolles proposed Random Sample Consensus (RANSAC) for robust model fitting with the presence of gross errors in the data. The least squares method does not provide any way to exclude this kind of error and is affected by just one gross error \cite{bib4}. But RANSAC selects a minimal random sample, and then fits the model to it, counts the data that fits the model (consensus set), and then re-estimates the model from the consensus set \cite{bib4}. The authors claim this is appropriate for image analysis because local feature detectors make gross classification mistakes, which will not average out \cite{bib4}. If the scene is planar or if the camera motion is a pure rotation then the geometric model is a homography. The remaining inliers (i.e., those that are accepted by RANSAC or similar algorithm, such as PROSAC) are then used to define the final correct matches \cite{bib2}. A ground truth homography map between image pair determines if a match is correct in benchmark evaluations \cite{bib2} \cite{bib3}. The confidence of the verification stage directly depends on the initial descriptor's quality since the performance of the RANSAC is bad when the inlier fraction is much lower than $50\%$ \cite{bib1}.
+
+The main issue is the reliability of the descriptors is related to the type of image change. The illumination change is performed at the descriptor level. SIFT normalizes vectors to length 1, and sets large gradients to 0.2. This is affine transformation of illumination independent and decreases the effect of non-linear change, albeit illumination change is more disruptive for 3D objects as reported by Lowe \cite{bib1}. It isn't so easy to digest viewpoint change. SIFT matching is not accurate with more than about a 50° viewpoint change \cite{bib1}. While competitive on real-world sets with scale, viewpoint and lighting changes, ORB works about as well as SIFT and SURF on the indoor set and works better on the outdoor set \cite{bib2}. Alcantarilla et al. believe that the reason for the success of ORB and BRISK is because they only rely on small image transformations, and that FAST-based detection was found to be unreliable with large transformations \cite{bib3}. Their results show that the repeatability of each detector as the viewpoint change increases in the Wall sequence drops sharply; even though SIFT gives the best recall on the Boat sequence \cite{bib3}. None of the methods is best and worst for all situations. It is not clear how successful this will be by itself, but a combination of several types of features is likely to be best, says Lowe \cite{bib1}.
+
+The problem is to identify and describe local features, match them and recover the homography using RANSAC for an image pair related by a homography and that suffers from illumination changes and viewpoint changes. The aim is to discover the difference between the reliability of the SIFT, ORB, and AKAZE in matching as these changes increase. Another objective is to find out if they are more reliable to select among their descriptors.
+
+\subsection{Motivation}\label{subsec2}
+
+The selection of a local feature descriptor is not a final decision, but a compromise. Tareen and Saleem \cite{bib5} have compared SIFT, SURF, KAZE, AKAZE, ORB and BRISK on various scale, rotation and viewpoint changes. Overall, they determined that SIFT was the most accurate but also one of the most costly of the options. ORB and BRISK were the most efficient, requiring about 4 µs per feature point for detection and description, compared to about 90 µs per feature point for SIFT. Descriptors are not robust when they are cheap. ORB is the least scale-invariant of the group, where the repeatability is stable only between $60\%$ and $150\%$ of the reference scale. The fastest results were achieved using the bounded variants ORB(1000) and BRISK(1000), which were less accurate than their unbounded counterparts \cite{bib5}. This study does not include illumination changes. The illumination split of HPatches, ORB achieves an accuracy of $84.6\%$ for the threshold of 5 pixels, while the result of XFeat is $98.1\%$. The authors of XFeat report that ORB fails on a few illumination sequences \cite{bib6}. Therefore, none of these classical features is best for both light and geometric changes, and ORB is not robust to real illumination changes when light changes, nor is it robust to scale changes when geometric changes occur \cite{bib5} \cite{bib6}.
+
+This is true of learned descriptors as well. Pautrat et al. \cite{bib7} claim that the more invariant a descriptor is, the less discriminative it is, thus the right amount of invariance depends on the situation. For instance, Upright SIFT works better than SIFT when the only rotations are small. They determined that none of their four descriptors – each varying in rotation and illumination invariance – performed best on each HPatches subset. Thus, their method, called LISRD, determines at the time of matching which invariances should receive greater emphasis by considering the similarity of the regional meta descriptors and weighting the distances between local descriptors. This soft weighting (0.784) was better than picking the best single descriptor (0.778), greedy selection (0.774) and hard assignment (0.762) when it came to HPatches homography estimation. It was more effective than SIFT and Upright SIFT on the viewpoint sequences \cite{bib7} when applied to both. This makes the choice of descriptors of which one to use in which order justifiable in contrast to picking one descriptor to stick to. LISRD learns its descriptors and meta descriptors, while we consider: can part of this benefit be obtained by selecting among fixed classical descriptors?
+
+Yu et al. \cite{bib8} introduce a second argument complementarity. They mention that sparse matchers predict only one descriptor per keypoint, and that changes in descriptors when using a fixed SuperPoint detector are only minor. Their model rather trains two descriptors in a single network, using different losses, and mixes their similarity matrices at the matching time, adding an orthogonal loss. The two loss combination achieves a score of 39.57 AUC at 5° on MegaDepth, compared to 37.3 and 36.91 for single descriptors. Also, by merging the descriptors of different models, they do not consistently improve the results on ScanNet \cite{bib8}. Descriptors can work together, but only if they are purposefully combined following a Rule, which involves an explicit selection criterion.
+
+Lightweight learned methods do not negate the case for a training-free pipeline. XFeat is capable of 27.1 FPS at VGA resolution on a laptop CPU, much faster than SuperPoint (3.0 FPS), ALIKE (5.3 FPS) and DISK (1.2 FPS), while ORB is at 44.3 FPS and the authors treat it as the maximum speed. XFeat also requires training; it took approximately 36 hours on an RTX 4090 GPU. Removing synthetic training data lowers the semi-dense variant's AUC at 5° from 50.2 to 33.9. According to the authors, DISK and ALIKE are biased towards landmark datasets \cite{bib6}. Yu et al. \cite{bib8} also point out that their detector has the potential biases of the XFeat model it was distilled from. Classical descriptors require no training data, no GPU and no learned weights; Tareen and Saleem \cite{bib5} used them with OpenCV default parameters on a desktop CPU. Nonetheless, the CPU pipeline continues to be a relevant reference point and viable solution alongside learned approaches.
+
+Such failures have real-world consequences. Low textures, low-illuminations (e.g. an underground garage) are difficult regions for handcrafted keypoint methods like SIFT, SURF, ORB and BRISK, resulting in poor visual map quality \cite{bib9}. As a result, we examine if the use of classical descriptors in an adaptive way enhances the reliability of matching in the case of illumination and viewpoint variation with no training.
+
+\section{Related Work}\label{sec3}
+
+\subsection{Classical Methods \& Geometric Verification}\label{subsec1}
+
+Classical feature pipelines focus on extracting key points, describing them, matching descriptors, and then geometrically verifying matches. Each method below changes one or more of these stages.
+
+\textbf{SIFT.} Lowe finds extrema of the difference-of-Gaussian function on scale space, assigns a dominant orientation to each extremum, and represents it with a real valued 128 dimensional histogram of gradients \cite{bib1}. The nearest to nearest 2nd nearest distance ratio test \cite{bib1} is used to accept matches. SIFT is scale and rotation-invariant, and rather illumination-tolerant. The biggest drawback is its space requirement: Rublee et al. report 5229 ms per 640×480 frame at about 1000 features, while ORB is around 15 ms \cite{bib2}.
+
+\textbf{ORB.} Rublee et al. fuse the FAST corner detector and an oriented binary BRIEF. The binary tests are chosen to minimize the correlation and the orientation is from the intensity centroid \cite{bib2}. ORB is about 20 times faster than SIFT \cite{bib2} due to the comparison of descriptors with the Hamming distance. Robustness is a price. Only an image pyramid \cite{bib2} can be used to scale the image, and Alcantarilla et al. makes note of the fact that the FAST-based detectors are not reliable when large transformations are applied to the image \cite{bib3}.
+
+\textbf{AKAZE.} Alcantarilla et al. use nonlinear diffusion instead of Gaussian blurring, smoothing out noise, but not object boundaries. Building this scale space is made feasible by Fast Explicit Diffusion \cite{bib3}. The Modified-Local Difference Binary (M-LDB) descriptor is a binary descriptor constructed from the intensity and gradient comparisons \cite{bib3} while keypoints are the maxima of the Hessian determinant. AKAZE is more robust than ORB and BRISK, and is faster than SIFT, SURF and KAZE, but slower than ORB \cite{bib3}. It is evaluated for blur, zoom, rotation, viewpoint, JPEG compression and noise, but not illumination change is a separate test axis \cite{bib3}.
+
+\textbf{RANSAC verification.} There are always some mismatches in descriptor matching. RANSAC computes a model from a small random subset of the correspondences to retain the model that is represented by the largest number of consistent matches \cite{bib4}. This is why the matches are usable for the estimation of a geometric transformation. The primary downside of RANSAC is the number of trials it requires increases rapidly as the inlier ratio decreases \cite{bib4} and the other drawback is the loss of performance if there are many inliers that are significantly less than $50\%$ \cite{bib1}.
+
+\textbf{Limitations.} The studies demonstrate that there is a trade-off between robustness and speed. SIFT and AKAZE are more powerful but slower, ORB is the fastest but not as powerful \cite{bib1} \cite{bib3}. Not one of the four papers attempts to test one descriptor under illumination and viewpoint change, or makes adaptive selection between descriptors. In this project, we investigate if it is possible to improve matching without training by using one of the SIFT, ORB and AKAZE descriptors and RANSAC as a verification criterion.
+
+
+\subsection{Empirical Comparisons \& Illumination Handling}\label{subsubsec2}
+
+Previous studies make a classical comparison on some geometric and photometric benchmarks on an empirical basis. A separate line of work enhances matching in cases of uneven lighting.
+
+\textbf{Geometric comparisons.} The scale, rotation and viewpoint change results of Tareen and Saleem are compared between SIFT, ORB, AKAZE and others. SIFT is the most accurate overall and ORB is the cheapest per keypoint. ORB returns, however, a lot of keypoints and requires 1.14 s to match all of them, which is the same time as SIFT (1.12 s), but AKAZE requires 0.25 s \cite{bib5}. The same detectors are tested by both Fesiuk and Furgala on HPatches viewpoint sequences. SIFT and AKAZE attain 0.75 and 0.76 mean matching accuracy, respectively, ORB gets 0.71 and ORB has the lowest verification ratio \cite{bib10}.
+
+\textbf{Illumination and comparisons.} Lenc and Vedaldi investigate detectors for the viewpoint and illumination sequences of HPatches. The detector behind SIFT is more robust to viewpoint change, while the FAST corner detector is more robust to illumination change \cite{bib11}. They assess 1106 real world image pairs, including night and dark scenes, in Yuan et al. The median SSIM for SIFT is 0.74, 0.72 for AKAZE and 0.63 for ORB, with no single configuration being best for all pairs \cite{bib12}. At most, images converted to other color spaces don't gain very much over grayscale \cite{bib12}.
+
+\textbf{Illumination preprocessing.} To enhance the input image, Yang and Gong apply a single-parameter homomorphic filter after fixing AKAZE. This enhances the number of keypoints detected and boosts the matching accuracy to $94.18\%$–$95.74\%$, which is much higher than the result of plain AKAZE ($72.73\%$–$87.27\%$) \cite{bib13}.
+
+\textbf{Limitations.} Tareen and Saleem do not test the change in illumination \cite{bib5} and Fesiuk and Furgala do not state if they would test it or not – they state it as future work \cite{bib10}. Lenc and Vedaldi only consider detectors, without ORB or AKAZE \cite{bib11}. Yuan et al. do not measure speed \cite{bib11}. Yang and Gong only have four image pairs and one fixed descriptor \cite{bib13}. For none of these studies does the choice of descriptors for each pair of images take priority. The project therefore aims to examine if the adaptive selection of SIFT, ORB and AKAZE leads to better matching performance with respect to illumination changes and viewpoint changes on HPatches.
+
+\subsection{Hybrid, Complementary \& Adaptive Approaches}\label{subsubsec3}
+
+Some of these works fuse elements of features or fusions of multiple descriptors to extract more value from a single matching pipeline. They can be divided into two classes: classical hybrids combine a detector and a descriptor in the feature level and learned methods modify or weight descriptors through network training.
+
+\textbf{Feature-level classical hybrids.} Liu et al. suggest S-AKAZE, a variant that uses the AKAZE detector, but uses a 128-dimensional SIFT-style descriptor. A step rest, similar to SURF, but with a dominant orientation, restores rotation invariance \cite{bib14}. However, they also have an upright variant, U-S-AKAZE, for pairs with small rotation. It works up to about 10-15° of rotation after which it fails, and the user has to select one variant or the other manually \cite{bib14}. S-AKAZE gives higher inlier ratios than AKAZE, SIFT and SURF on the Mikolajczyk and Schmid sequences. It is also slower than AKAZE: On the UAV pair it requires 7053 ms compared with 4669 ms for AKAZE and 3045 ms for SIFT \cite{bib14}. Li et al. further extend this idea with SRP-AKAZE. It maintains the AKAZE detector and implements a SIFT-like descriptor, and compresses the described to 190 dimensions from 3042 dimensions using sparse random projection \cite{bib15}. SRP-AKAZE shows the best precision, recall and F1-score (0.75, 0.23 and 0.35) at matching time 0.11 s with image pair of complex structure, while AKAZE-SIFT needs 0.33 s to match the image pair with fair precision (0.11). On patch matching, the mean average precision of HPatches is higher than SIFT and BRIEF, and lower than the learned HardNet descriptor \cite{bib15}. For both works the descriptor is predetermined for each image pair, thus each image pair needs to pay the full price of the SIFT-like descriptor.
+
+\textbf{Learned adaptive and lightweight methods.} Pautrat et al. suggest LISRD that learns four local descriptors, one for each combination of rotation and illumination variance. The four descriptor distances are then weighted by a softmax using the computed meta descriptors, which are computed on a 3 × 3 tile grid \cite{bib7}. This allows the Invariance Level to vary over different areas of an image. It also contributes to the handcrafted features: same conclusion as SIFT and Upright SIFT (best of both) \cite{bib7}. The authors mention that correct matches are concentrated in one region of the image, with the coarse tiling, thus affecting the estimation of the homography, and that the number of descriptors increases with each added factor of variation \cite{bib7}. Yu et al. train two descriptor maps in one CNN using two different losses (NLL and hardest-negative triplet) and make them orthogonally coupled. They are then each given a fixed weight of 0.75 and 0.25, respectively, and their similarity matrices are combined \cite{bib8}. They also demonstrate that no consistent improvement is obtained by simply taking the product of descriptors from different off-the-shelf models for the task of pose estimation on ScanNet data, meaning that combining these descriptors needs to be learned \cite{bib8}. In contrast to XFeat, a single-descriptor CNN optimized for speed, introduced by Potje et al. It achieves 27.1 FPS on laptop CPU, which is lower than the performance of ORB (44.3 FPS) but higher than that of MegaDepth-1500 (42.6 AUC at 5°) \cite{bib6}. In the same work, ORB achieves 74.6 mean homography accuracy for the illumination sequences of the HPatches while XFeat obtains 95.0 \cite{bib6}. This is an illustration of why ORB is desirable for fast games and why it shouldn't be relied on blindly on all pairs.
+
+\textbf{Limitations.} S-AKAZE and SRP-AKAZE are based on a single descriptor for all pairs, and the selection between upright and rotation-invariant versions of the descriptor is up to the user \cite{bib14} \cite{bib15}. LISRD and the descriptor of Yu et al. adapt or combine descriptors, but they need to be trained, calculate all the descriptors for all keypoints, and are evaluated on GPUs \cite{bib7} \cite{bib8}. While XFeat helps to lower cost, there is no means to determine whether the cost reduction is worth the sacrifice of a less desirable or less powerful descriptor \cite{bib6}. None of these works solves the question of which of the image pairs is a good match for the cheap descriptor. This project addresses this need by providing a confidence-based ORB-to-SIFT fallback pipeline. ORB matching is performed first and if the confidence of the ORB matching is low, SIFT is performed again. The method has no training requirements, only handcrafted descriptors and requires only a cost when ORB is not reliable.
+
+\section{Methodology}\label{sec3}
+
+\subsection{Dataset}\label{subsec1}
+
+\subsubsection{Primary Benchmark}\label{subsubsec1}
+
+HPatches is the key benchmark, developed by Balntas et al. \cite{bib16}, that is used to evaluate local features for viewpoint and illumination varying in a controlled manner. It was constructed to counter the drawback of the previous benchmarks - the fact that they were small, diverse, and did not specify the detector settings, leading to different rankings of the same descriptors \cite{bib16}. HPatches contains 116 scenes. All are planar sequences, consisting of one reference image and five target images, and the transformations from reference to each target are approximately represented by a homography \cite{bib16}. There are thus 5 reference-to-target pairs per sequence resulting in a total of 580 image pairs out of 696 images for the full benchmark \cite{bib11}. The benchmark was published using a ‘patch-based’ protocol, where approximately 1,300 regions are extracted from each reference image, as 65 × 65 pixel patches \cite{bib16}.
+
+\subsubsection{Class Labels}\label{subsubsec2}
+
+Each sequence has one of two labels (folder prefixes). There are 57 sequences i\_* that are illumination sequences with change of photometric parameters under a fixed viewpoint. The 59 v\_* sequences are viewpoint sequences with geometric change such as scale, rotation and perspective tilt \cite{bib16}. The split is important because Balntas et al. have found that the matching results are always lower on illumination sequences than on viewpoint sequences \cite{bib16}. Lenc and Vedaldi also present HPatches results separately for the viewpoint (HP-V) and illumination (HP--I) subsets \cite{bib11}. This is the same for this project: all results are reported for i\_* and v\_*, and the prefix is only used for splitting the dataset and for reporting, not as an input when making a prediction at test time.
+
+\subsubsection{Version Employed}\label{subsubsec3}
+
+The entire image sequences are used. This project is not based on the pre-cropped patch release, but rather the full-image sequence release (hpatches-sequences-release). The patch release resolves the problems with detected regions ahead of time, thus it will only evaluate descriptors but will not evaluate a pipeline to detect its own keypoints \cite{bib16}. Lenc and Vedaldi chose the same way to evaluate detectors. They replaced the patches with the full images and wanted to use those as HPSequences \cite{bib11}. Each sequence folder contains an image with reference 1.ppm, five images with the target images for comparison 2.ppm -- 6.ppm, five plain-text ground-truth homographies, H\_1\_2 -- H\_1\_6, and an attribs file. This include keypoint detection, description, matching and homography estimation for end-to-end SIFT, ORB and AKAZE \cite{bib11}.
+
+\subsubsection{Split}\label{subsubsec4}
+
+The 116 sequences are split at the sequence level in a validation set (about $30\%$) and a held-out test set (about $70\%$). This split is stratified by i\_* and v\_* meaning that both classes are in both splits. The validation set is used for the only purpose of setting the thresholds of the adaptive method, and all the results are reported on the test set. Splitting by sequence maintains a group of 5 pairs of a scene that means that no scene is found in both sets.
+
+\subsection{Preprocessing \& Evaluations}\label{subsec2}
+
+\subsubsection{Homography Estimation}\label{subsubsec1}
+
+The ground-truth homographies are the "ground truth" and are used to evaluate the geometric results. Lenc and Vedaldi have developed detector evaluation based on pairs of images related by homography, scoring them according to how well they agree under the known homography \cite{bib11}. They also emphasize the importance of the number of features detected, since they can be easily matched by chance when there are more. To keep only the n top detections per image, they store only the results of the top n images, where n is up to 1000 \cite{bib11}. The project then truncates each method to 1,000 keypoints per image and provides the numbers of keypoints detected. Since HPatches images are not ordered by nuisance size, Lenc and Vedaldi compute scores for many pairs \cite{bib11}. The same applies to this project. We evaluate the SIFT, ORB, AKAZE and other detectors with the HPatches ground-truth homographies provided by Fesiuk and Furgala. They adopt the 3-pixel threshold for repeatability and the 3-pixel threshold for mean matching accuracy, and check the correspondence by a homography model and a 3-pixel threshold \cite{bib10}. The reprojection error threshold used to be the main point for this project, which is set at 3 pixels, and reported at 1 pixel and 5 pixels. Fesiuk and Furgala only consider 12 viewpoint sequences and they state that illumination change is future work \cite{bib10}. All 116 sequences are considered in this project, thus, both viewpoint and illumination change are assessed.
+
+\subsubsection{Preprocessing}\label{subsubsec2}
+
+The images are converted to grayscale prior to detection. Yuan et al. \cite{bib12} made a comparison among 21 color spaces and channels (RGB, XYZ, $Y'CrCb$, HLS, L$^*$a$^*$b$^*$, and its channels, as well as grayscale) for 1,106 real image pairs. They discovered that having the color information does not provide any meaningful improvement, as the accuracy of the registered colors in the best color spaces is only about $0.05\%$--$0.1\%$ better than what one obtains from the grayscale images \cite{bib12}. The best performing channel was the grayscale channel, while the other channels (chrominance and hue) were poor in terms of their reliability due to low contrast \cite{bib12}. With the use of three channels, three times the detection, description and matching occur for each channel for no significant benefit \cite{bib12}. Grayscale is thus the easiest accurate input without any loss.
+
+\subsection{Experimental Setup}\label{subsection3}
+
+ As in Yuan et al. \cite{bib12} which used OpenCV's open source detectors and descriptors, with default parameters, in a single software environment, all processing is done in Python using OpenCV. All of these features are available in OpenCV by standard creation functions without any external feature code is required \cite{bib12} \cite{bib17}. The exact version of OpenCV and Python is fixed and reported. The sequence archive is unpacked to a local folder prior to use, images are loaded using cv2.imread and homographies are loaded with NumPy. The time of each stage is stored in the time.perf\_counter() object. The data and evaluation code for HPatches are publicly available\cite{bib16} and Lenc and Vedaldi publish their benchmark code \cite{bib11}. In conjunction with the fixed sequence-level split, this enables the experiments to be repeated.
+
+
+\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+
+\end{document}
